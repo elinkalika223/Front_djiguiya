@@ -1,0 +1,152 @@
+/* ========================================= */
+/* 1. Conteneur Principal de la Page */
+/* ========================================= */
+.main-content {
+  // S'assurer que le contenu commence au tout début de l'écran, 
+  // car nous gérons l'espace de l'en-tête manuellement.
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+/* ========================================= */
+/* 2. En-tête Personnalisé (Couleur Turquoise et Découpe Diagonale) */
+/* ========================================= */
+.custom-header {
+  height: 250px; // Hauteur de la zone visible en turquoise
+  width: 100%;
+  position: relative;
+  background-color: #2ab8a2; /* Couleur principale turquoise */
+  overflow: visible; // Permet au logo et à la découpe de "déborder"
+
+  // Pseudo-élément pour créer l'effet de découpe diagonale blanche
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; // Décale le point de rotation pour un meilleur angle
+    left: 0;
+    width: 120%; 
+    height: 100px;
+    background-color: white;
+    transform: rotate(-5deg); // Angle de la diagonale
+    transform-origin: bottom left;
+    z-index: 1; // Doit être au-dessus du fond turquoise, mais sous le contenu (texte/avatar)
+  }
+}
+
+/* -------------------- */
+/* 2.1 Contenu du Header (Titre & Avatar) */
+/* -------------------- */
+.header-content {
+  // 🔑 Le conteneur Flex qui aligne le titre et l'avatar
+  display: flex;
+  justify-content: space-between; // Place le titre à gauche et l'avatar à droite
+  align-items: center; // Centre les deux éléments verticalement
+  
+  position: relative;
+  z-index: 2; // S'assure que le contenu est au-dessus de la découpe blanche
+  color: white;
+  padding-top: 70px; // Espace nécessaire pour l'encoche/barre de statut du mobile
+}
+
+.text {
+  font-weight: bold;
+  margin: 0; 
+  color: white;
+}
+
+.profile {
+  height: 40px;
+  border-radius: 50%;
+}
+  img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+.logo-container {
+  position: absolute;
+  margin-top: 15px;
+  left: 30px;
+  z-index: 3; 
+}
+
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.Djiguiya {
+  width: 90px;
+  height: auto;
+}
+
+.logo-circle p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+/* ========================================= */
+/* 3. Conteneur des Cartes (Zone Défilable) */
+/* ========================================= */
+.cards-container {
+  /* Assurez-vous que le conteneur est centré et occupe la largeur */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  
+  /* Retrait du padding top car Ionic gère le padding par défaut
+     et 'margin-top' est suffisant pour le décalage. */
+  margin-top: 60px; 
+}
+
+.info-card {
+  /* Structure Flexbox pour icône et texte */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Assure que le contenu démarre à gauche */
+  
+  /* Style de la carte */
+  background-color: white;
+  width: 100%; 
+  max-width: 400px; /* Limitez la largeur pour un meilleur rendu sur grand écran */
+  margin-bottom: 40px;
+  padding: 25px;
+  border-radius: 10px;
+  
+  /* Ombres et Bordures */
+  border: 1px solid #e0e0e0; 
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+
+  /* Style de l'Icône Ionic (Utilisation de Sass imbriqué) */
+  ion-icon {
+    font-size: 28px;
+    color: #2ab8a2;
+    /* Utilisation de margin-right pour l'espace */
+    margin-right: 15px; 
+  }
+  
+  /* Style du Paragraphe */
+  p {
+    /* Retrait des marges par défaut pour une meilleure intégration Flexbox */
+    margin: 0; 
+    
+    font-size: 19px;
+    font-weight: 500;
+    color: #333;
+    
+    /* Pour s'assurer que le texte ne déborde pas si la carte est petite */
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

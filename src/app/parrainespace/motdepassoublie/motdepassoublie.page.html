@@ -1,0 +1,39 @@
+<ion-content class="forgot-password-section">
+  <div class="forgot-password-container">
+    
+    <ion-img 
+      src="assets/logo.png" 
+      alt="Company Logo" 
+      class="logo">
+    </ion-img>
+
+    <h1 class="title">Mot de passe oublié</h1>
+
+    <form [formGroup]="resetForm" (ngSubmit)="onSubmit()" class="reset-form">
+
+      <div class="input-group">
+        <ion-input
+          type="password"
+          placeholder="Nouveau mot de passe"
+          formControlName="password"
+          class="form-input"
+          aria-label="New password">
+        </ion-input>
+        </div>
+
+      <div class="input-group">
+        <ion-input
+          type="password"
+          placeholder="Confirmer le mot de passe"
+          formControlName="confirmPassword"
+          class="form-input"
+          aria-label="Confirm password">
+        </ion-input>
+      </div>
+
+      <ion-button expand="block" type="submit" class="submit-button" color="none">
+        Se connecter
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

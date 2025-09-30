@@ -1,0 +1,84 @@
+<ion-content class="ion-padding signup-section">
+
+  <div class="signup-container">
+
+    <!-- Logo -->
+    <ion-img src="assets/logo.png" alt="Company Logo" class="logo"></ion-img>
+
+    <!-- Title -->
+    <h1 class="title">S’inscrire</h1>
+
+    <!-- Signup Form -->
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+
+      <!-- Nom -->
+      <ion-input 
+        type="text" 
+        placeholder="Nom" 
+        formControlName="nom" 
+        class="custom-input" 
+        required>
+      </ion-input>
+
+      <!-- Email -->
+      <ion-input 
+        type="email" 
+        placeholder="Email" 
+        formControlName="email" 
+        class="custom-input" 
+        required>
+      </ion-input>
+
+      <!-- Adresse -->
+      <ion-input 
+        type="text" 
+        placeholder="Adresse" 
+        formControlName="adress" 
+        class="custom-input">
+      </ion-input>
+
+      <!-- Password -->
+      <div class="password-group">
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'" 
+          placeholder="Mot de passe" 
+          formControlName="password" 
+          class="custom-input">
+        </ion-input>
+        <ion-icon 
+          [name]="showPassword ? 'eye-off' : 'eye'" 
+          class="password-toggle-icon" 
+          (click)="togglePasswordVisibility()">
+        </ion-icon>
+      </div>
+
+      <!-- Submit Button -->
+      <ion-button expand="block" type="submit" class="submit-btn">
+        S’inscrire
+      </ion-button>
+    </form>
+    <!-- Divider -->
+    <div class="divider">
+      <span class="line"></span>
+      <p class="divider-text">Ou connectez-vous avec</p>
+      <span class="line"></span>
+    </div>
+
+    <!-- Social login -->
+    <div class="social-login">
+      <ion-button fill="clear" class="social-btn">
+        <ion-img src="assets/google.png" class="social-icon"></ion-img>
+      </ion-button>
+      <ion-button fill="clear" class="social-btn">
+        <ion-img src="assets/facebook.png" class="social-icon"></ion-img>
+      </ion-button>
+    </div>
+
+    <!-- Login prompt -->
+    <p class="login-prompt">
+      Vous avez déjà un compte?
+      <a routerLink="/login">Connectez-vous</a>
+    </p>
+  </div>
+
+</ion-content>

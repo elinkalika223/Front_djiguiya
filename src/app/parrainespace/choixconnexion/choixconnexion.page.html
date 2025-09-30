@@ -1,0 +1,41 @@
+<ion-content id="account-choice">
+
+  <div class="choice-container">
+    <!-- Image principale -->
+    <img src="assets/imagesup.png" 
+         alt="Children playing in a schoolyard" 
+         class="hero-image" />
+
+    <div class="content-wrapper">
+      <h1 class="title">Sélectionnez le type de votre compte</h1>
+
+      <!-- Options -->
+      <div class="options-container">
+
+        <!-- Parrain -->
+        <div class="option-card"
+             [ngClass]="{ 'active': selectedRole === 'parrain' }"
+             (click)="selectRole('parrain')">
+          <div class="icon-wrapper">
+            <img src="assets/parrain.png" alt="main" class="icon-hand" />
+          </div>
+          <span class="option-text">Parrain</span>
+        </div>
+
+        <!-- Parent -->
+        <div class="option-card"
+             [ngClass]="{ 'active': selectedRole === 'parent' }"
+             (click)="selectRole('parent')">
+          <img src="assets/parent.png" alt="parent" class="icon-hand" />
+          <span class="option-text">Parent</span>
+        </div>
+      </div>
+
+      <!-- Bouton Suivant -->
+      <ion-button expand="block" class="submit-button" (click)="goToConnexion()">
+        Suivant
+      </ion-button>
+    </div>
+  </div>
+
+</ion-content>

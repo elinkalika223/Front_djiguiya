@@ -1,0 +1,32 @@
+html, body, ion-app, ion-content {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.splash-content {
+  --background: #25948E; /* Fond général de la splash */
+}
+
+.splash-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.logo-wrapper {
+  background-color: #ffffff; /* Cercle blanc */
+  border-radius: 50%;        /* Cercle parfait */
+  padding: 0px;             /* Espace autour du logo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Optionnel : ombre douce */
+}
+
+.splash-logo {
+  width: 250px;  /* Ajuste la taille du logo */
+  height: 250px;
+  object-fit: cover;
+}

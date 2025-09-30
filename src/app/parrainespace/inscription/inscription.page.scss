@@ -1,0 +1,167 @@
+/* signup.page.scss */
+
+/* Conteneur principal */
+.signup-container {
+  max-width: 429px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 50px;
+  padding: 29px 42px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* Logo */
+.logo {
+  width: 254px;
+  height: 254px;
+  object-fit: contain;
+  margin-bottom: -54px; /* overlap visuel */
+}
+
+/* Titre */
+.title {
+  color: #25948e;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 43px 0;
+  text-align: center;
+}
+
+/* Formulaire */
+.signup-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px; /* espace entre inputs */
+}
+.custom-input {
+  width: 100%;
+  height: 50px;
+  border: 1px solid #cbcbcb;
+  border-radius: 12px;
+  padding-left: 15px;
+  font-size: 14px;
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+ion-item {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --border-color: #000000;
+  --border-width: 1px;
+  --padding-start: 15px;
+  margin-bottom: 12px;
+
+  border: 1px solid #000000;
+  border-radius: 12px;
+  height: 50px;
+  align-items: center;
+}
+
+ion-input::part(native) {
+  font-size: 14px;
+  color: #000; // texte saisi en noir
+}
+
+ion-input::part(placeholder) {
+  color: #999; // placeholder en gris
+  opacity: 1;
+  margin-left: 10px;
+}
+/* Icône toggle mot de passe */
+.password-toggle-icon {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  color: #25948e;
+}
+
+/* Bouton submit */
+.submit-btn {
+  height: 61px;
+  background-color: #fb8c00;
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  margin-top: -15px;
+  width: 100%;
+  --background: #fb8c00;
+  --background-hover: #e67e00;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 43px 0 29px;
+}
+
+.line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+.divider-text {
+  color: #787474;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0 15px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Social login */
+.social-login {
+  display: flex;
+  gap: 30px;
+  margin-top: -15px;
+}
+
+.social-btn {
+  width: 69px;
+  height: 69px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.social-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Texte connexion */
+.login-prompt {
+  font-size: 15px;
+  color: #000000;
+  font-weight: 400;
+  text-align: center;
+  margin-top: -8px;
+}
+
+.login-prompt a {
+  color: #25948e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 20px;
+    border-radius: 30px;
+  }
+}

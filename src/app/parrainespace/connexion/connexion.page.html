@@ -1,0 +1,68 @@
+<ion-content class="login-section ion-padding">
+
+  <!-- Logo -->
+  <img src="assets/logo.png" alt="Logo" class="logo">
+
+  <!-- Titre -->
+  <h1 class="title">Connexion</h1>
+
+  <!-- Formulaire -->
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+    <!-- Email -->
+    <ion-item lines="none" class="form-group">
+      <ion-input 
+        type="email" 
+        placeholder="Email" 
+        formControlName="email">
+      </ion-input>
+    </ion-item>
+
+    <!-- Password -->
+    <ion-item lines="none" class="form-group password-group">
+      <ion-input 
+        [type]="showPassword ? 'text' : 'password'" 
+        placeholder="Mot de passe" 
+        formControlName="password">
+      </ion-input>
+      <ion-icon
+        [name]="showPassword ? 'eye-off' : 'eye'"
+        class="password-toggle-icon"
+        (click)="togglePassword()">
+      </ion-icon>
+    </ion-item>
+
+    <!-- Liens -->
+    <div class="links-container">
+      <p class="link-text">Pas de compte? <a routerLink="/signup">S’inscrire</a></p>
+      <a routerLink="/forgot-password" class="link-text">Mot de passe oublié ?</a>
+    </div>
+
+    <!-- Bouton connexion -->
+    <ion-button 
+      expand="block" 
+      type="submit" 
+      class="submit-button"
+      [disabled]="loginForm.invalid">
+      Se connecter
+    </ion-button>
+
+  </form>
+
+  <!-- Divider -->
+  <div class="divider">
+    <span class="divider-line"></span>
+    <p class="divider-text">Ou Connectez-vous avec</p>
+    <span class="divider-line"></span>
+  </div>
+  <div class="social-login-container">
+    <ion-button fill="clear" class="social-button" (click)="loginWithGoogle()">
+      <img src="assets/google.png" alt="Google icon" class="social-icon">
+    </ion-button>
+
+    <ion-button fill="clear" class="social-button" (click)="loginWithFacebook()">
+      <img src="assets/facebook.png" alt="Facebook icon" class="social-icon">
+    </ion-button>
+  </div>
+
+</ion-content>

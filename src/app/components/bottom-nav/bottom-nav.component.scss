@@ -1,0 +1,30 @@
+/* Styles SCSS */
+.custom-tab-bar {
+  --background: #ffffff; /* Fond blanc */
+  --border: 1px solid #e0e0e0; /* Bordure légère */
+  padding: 8px 0;
+  height: 70px;
+}
+
+.custom-tab-button {
+  --color: #666; /* Couleur inactve */
+  --color-selected: #3880ff; /* Couleur active */
+
+  img {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+    filter: grayscale(1); /* Icône grise quand inactif */
+    transition: all 0.3s ease;
+  }
+
+  &.tab-selected img {
+    filter: grayscale(0); /* Icône en couleur quand actif */
+  }
+}
+
+/* Ajustements pour les labels */
+ion-label {
+  font-size: 12px;
+  margin-top: 4px;
+}
